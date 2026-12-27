@@ -60,6 +60,17 @@ def test_utc_needs_a_time_zone(tmp_path):
     assert load(p, zone="Asia/Tokyo").hourly[1, 9] == 0  # midnight UTC is 9 in the morning in Tokyo
 
 
+@pytest.mark.parametrize("ending", ["Z", "+00:00", "+0000", "+00", " UTC", ".0Z", ".0000000Z", ".000+00:00"])
+def test_every_way_to_write_utc(tmp_path, ending):
+    r = load(write(tmp_path, [f"{t:%Y-%m-%dT%H:%M:%S}{ending},{t.hour}" for t in times(72)]), zone="Asia/Tokyo")
+    assert r.hourly[1, 9] == 0
+
+
+@pytest.mark.parametrize("form", ["%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M:%S.0"])
+def test_local_times(tmp_path, form):
+    assert load(write(tmp_path, [f"{t:{form}},{t.hour}" for t in times(72)])).hourly[1, 9] == 9
+
+
 def test_missing_hours_stay_unknown(tmp_path):
     r = load(write(tmp_path, [f"{t},{'' if t.hour == 3 else 5}" for t in times(72)]))
     assert np.isnan(r.hourly[:, 3]).all() and np.nansum(r.hourly) == 5 * 69

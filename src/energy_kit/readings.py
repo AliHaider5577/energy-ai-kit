@@ -80,7 +80,10 @@ def _times(cells: list[str], zone: str | None) -> list[datetime | None]:
         cells = [f"{p[3]}-{int(p[m]):02d}-{int(p[d]):02d}{p[4]}" if p else c for p, c in zip(parts, cells, strict=True)]
     out: list[datetime | None] = []
     for c in cells:
-        c = re.sub(r"[ T](\d):", r" 0\1:", c.replace(" UTC", "+00:00"))
+        # Python 3.10 cannot read "Z", "+0100" or parts of a second with other than 3 or 6 digits
+        c = re.sub(r"(?<=\d)( ?UTC|Z)$", "+00:00", re.sub(r"[ T](\d):", r" 0\1:", c))
+        c = re.sub(r"(:\d\d(?:\.\d+)?) ?([+-]\d\d)(?::?(\d\d))?$", lambda m: f"{m[1]}{m[2]}:{m[3] or '00'}", c)
+        c = re.sub(r"(?<=:\d\d)\.(\d+)", lambda m: f".{m[1][:6]:0<6}", c)
         try:
             out.append(datetime.fromisoformat(c))
         except ValueError:
