@@ -1,6 +1,10 @@
 # Energy AI Kit
 
+[![tests](https://github.com/AliHaider5577/energy-ai-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/AliHaider5577/energy-ai-kit/actions/workflows/ci.yml)
+
 *The second kit of KitProof: AI toolkits that publish their accuracy and cost.*
+
+**Full write-up:** [learnaiwithali.com/projects/energy-ai-kit](https://learnaiwithali.com/projects/energy-ai-kit/)
 
 Finds unusual electricity use in a building from its meter readings: lights, heating or machines that keep running at night or on days off. It tells you when it happened, how much energy it took and what it cost.
 
