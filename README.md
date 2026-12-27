@@ -20,7 +20,7 @@ Tested on 802 buildings on 12 sites that were not used to build it. Waste of a k
 | A wasted week of nights found | **38.5%** | 32.0% | 26.5% |
 | Normal nights called unusual | 1.9% | 2.1% | 4.1% |
 
-Bigger waste is easier: at 50% of the gap it finds 56% of single nights and 61% of weeks. It works best in schools and universities, then offices, and poorly in halls of residence (10%). All numbers, also the bad ones: [docs/RESULTS.md](docs/RESULTS.md).
+Bigger waste is easier: at 50% of the gap it finds 56% of single nights and 61% of weeks. It works best in schools and universities, then offices, and poorly in halls of residence (10%). All numbers, also the bad ones: [docs/RESULTS.md](https://github.com/AliHaider5577/energy-ai-kit/blob/main/docs/RESULTS.md).
 
 *\*The middle of the last four same weekdays, with a limit that fits each building.*
 
@@ -31,20 +31,19 @@ Bigger waste is easier: at 50% of the gap it finds 56% of single nights and 61% 
 Needs Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/AliHaider5577/energy-ai-kit.git
-cd energy-ai-kit
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -e .
+pip install energy-ai-kit
 ```
 
 It is small: the only package it needs is numpy.
 
 ## Use
 
-Try it on a real office:
+Try it on a [real office](https://github.com/AliHaider5577/energy-ai-kit/raw/main/examples/office.csv) (download the file, or use this command):
 
 ```bash
-energy-kit check examples/office.csv --price 0.25 --currency EUR --out report
+curl -LO https://github.com/AliHaider5577/energy-ai-kit/raw/main/examples/office.csv
+energy-kit check office.csv --price 0.25 --currency EUR --out report
 ```
 
 ```
@@ -79,7 +78,7 @@ Your own file needs a time column and a readings column, hourly or more often, f
 
 ## Use it with AI
 
-**In an AI assistant** such as Claude Code or Codex. Add the two skills to your project, restart the assistant, then ask "check examples/office.csv for wasted energy":
+**In an AI assistant** such as Claude Code or Codex. Add the two skills to your project, restart the assistant, then ask "check office.csv for wasted energy":
 
 ```bash
 energy-kit skills
@@ -87,10 +86,10 @@ energy-kit skills
 
 The assistant runs the command and reads a short result, not your readings.
 
-**With your own API key** (Gemini, OpenAI, Claude, or a local model). Make a file named `.env` in the folder you work in with one key, for example `GEMINI_API_KEY=your-key` ([all names](.env.example)). Never share that file. Then:
+**With your own API key** (Gemini, OpenAI, Claude, or a local model). Make a file named `.env` in the folder you work in with one key, for example `GEMINI_API_KEY=your-key` ([all names](https://github.com/AliHaider5577/energy-ai-kit/blob/main/.env.example)). Never share that file. Then:
 
 ```bash
-energy-kit explain examples/office.csv --price 0.25 --currency EUR
+energy-kit explain office.csv --price 0.25 --currency EUR
 ```
 
 - It shows the highest possible cost and asks before it sends anything. `--estimate` only shows the cost.
@@ -114,11 +113,12 @@ Tested live: the command line, the skill in Claude Code, and Gemini (three findi
 
 A small model (gradient-boosted trees, 0.6 MB) predicts each night from the building's own past weeks, the weekday and the night before. It learned from 507 public buildings how use usually develops. The limit follows the building's own recent errors, so a building with restless use gets a wider limit. A second check looks at seven nights together. Code makes every decision; the same file always gives the same answer.
 
-To train the model again: [training/genome1.py](training/genome1.py). To repeat the test: [benchmarks/genome2.py](benchmarks/genome2.py).
+To train the model again: [training/genome1.py](https://github.com/AliHaider5577/energy-ai-kit/blob/main/training/genome1.py). To repeat the test: [benchmarks/genome2.py](https://github.com/AliHaider5577/energy-ai-kit/blob/main/benchmarks/genome2.py).
 
 ## Develop
 
 ```bash
+git clone https://github.com/AliHaider5577/energy-ai-kit.git && cd energy-ai-kit
 pip install -e ".[dev]"
 ruff check . && pytest
 ```
