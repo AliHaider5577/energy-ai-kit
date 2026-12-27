@@ -1,0 +1,12 @@
+{
+ "simple": {
+  "one night": 2.381,
+  "week": 1.402,
+  "saturday": 2.057
+ },
+ "last_week": {
+  "one night": 0.518,
+  "week": 0.29,
+  "saturday": 0.643
+ }
+}
