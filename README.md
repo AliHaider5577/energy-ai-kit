@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/AliHaider5577/energy-ai-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/AliHaider5577/energy-ai-kit/actions/workflows/ci.yml)
 
-*The second kit of KitProof: AI toolkits that publish their accuracy and cost.*
+*The second kit of [AI Kits by Ali](https://learnaiwithali.com/ai-kits/): AI toolkits that publish their accuracy and cost.*
 
 **Full write-up:** [learnaiwithali.com/projects/energy-ai-kit](https://learnaiwithali.com/projects/energy-ai-kit/)
 
